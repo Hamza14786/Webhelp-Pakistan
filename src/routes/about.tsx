@@ -40,7 +40,8 @@ function TeamGroup({ title, members }: { title: string; members: TeamMember[] })
                 alt={member.name}
                 width={800}
                 height={865}
-                loading="lazy"
+                loading={member.eager ? "eager" : "lazy"}
+                fetchPriority={member.eager ? "high" : "auto"}
                 className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <span className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/55 text-[11px] font-medium text-white backdrop-blur-sm">
